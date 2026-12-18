@@ -1,0 +1,7 @@
+# Local SQLite database (never upload real data)
+database/*.sqlite
+
+# Editor / OS files
+.vscode/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor dashboard – LifeLine</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('lifeline-theme') || 'dark';</script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="brand"><img src="images/logo.svg" class="brand-logo" alt=""><span>Life<span>Line</span></span></a>
+        <span class="tag">Donor</span>
+      </div>
+      <div class="nav-right">
+        <button class="round-btn" type="button" data-theme-toggle aria-label="Switch dark / light theme"></button>
+        <span class="nav-plain hide-sm" id="navUser"></span>
+        <button class="btn btn-outline" type="button" data-logout><i data-icon="logout"></i> Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <div>
+          <h1 id="hello">Hello</h1>
+          <p id="subline"></p>
+        </div>
+        <button class="btn btn-white" type="button" data-go="book"><i data-icon="plus"></i> Book a donation</button>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="alert" id="welcome"></div>
+
+        <!-- Numbers -->
+        <div class="grid grid-4" style="margin-top:20px">
+          <div class="card stat"><span>Donations completed</span><strong id="sDone">0</strong><small>Each one helps up to 3 people</small></div>
+          <div class="card stat"><span>Lives helped</span><strong id="sLives">0</strong><small>Estimated</small></div>
+          <div class="card stat"><span>Next booking</span><strong id="sNext" style="font-size:1.4rem;margin-top:8px">–</strong><small id="sNextWhere"></small></div>
+          <div class="card stat"><span>You can donate</span><strong id="sEligible" style="font-size:1.4rem;margin-top:8px">Now</strong><small>Every 90 days</small></div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" data-tab="overview"><i data-icon="grid"></i> Overview</button>
+          <button type="button" data-tab="book"><i data-icon="calendar"></i> Book donation</button>
+          <button type="button" data-tab="history"><i data-icon="list"></i> My donations</button>
+          <button type="button" data-tab="requests"><i data-icon="bell"></i> Urgent requests <span class="count" id="reqCount">0</span></button>
+          <button type="button" data-tab="profile"><i data-icon="user"></i> Profile</button>
+        </div>
+
+        <!-- ===== OVERVIEW ===== -->
+        <section data-panel="overview" class="panel grid grid-2">
+          <div class="card">
+            <div class="card-head"><h2>Upcoming appointment</h2></div>
+            <div id="upcoming"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Requests for your blood</h2><button class="btn btn-sm btn-ghost" type="button" data-go="requests">See all</button></div>
+            <div id="overviewRequests"></div>
+          </div>
+          <div class="card span-all">
+            <h2>Before you donate</h2>
+            <div class="grid grid-4">
+              <div><span class="feature-icon"><i data-icon="drop"></i></span><h3>Drink water</h3><p class="muted small">Drink 2–3 extra glasses of water the day before and on the day.</p></div>
+              <div><span class="feature-icon ember"><i data-icon="heart"></i></span><h3>Eat well</h3><p class="muted small">Have a light, healthy meal. Avoid oily food before donating.</p></div>
+              <div><span class="feature-icon"><i data-icon="clock"></i></span><h3>Sleep</h3><p class="muted small">Get a good night's sleep. Do not donate when very tired.</p></div>
+              <div><span class="feature-icon ember"><i data-icon="user"></i></span><h3>Bring ID</h3><p class="muted small">Carry a photo ID card. Tell the doctor about any medicines.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== BOOK ===== -->
+        <section data-panel="book" class="panel hidden">
+          <div class="grid grid-2" style="align-items:start">
+            <form class="card form" id="bookForm" novalidate>
+              <h2>Book a donation</h2>
+              <div class="alert" id="bookMessage"></div>
+
+              <label for="venueId">Donation centre</label>
+              <select id="venueId" name="venueId"></select>
+              <small class="field-error" data-error-for="venueId"></small>
+
+              <div class="form-row">
+                <div>
+                  <label for="date">Date</label>
+                  <input id="date" name="date" type="date">
+                  <small class="field-error" data-error-for="date"></small>
+                </div>
+                <div>
+                  <label for="time">Time</label>
+                  <select id="time" name="time"></select>
+                  <small class="field-error" data-error-for="time"></small>
+                </div>
+              </div>
+
+              <label>Quick health check</label>
+              <label class="checkbox"><input type="checkbox" name="q1"> <span>I feel healthy today (no fever, cold or cough)</span></label>
+              <label class="checkbox"><input type="checkbox" name="q2"> <span>I have not had alcohol in the last 24 hours</span></label>
+              <label class="checkbox"><input type="checkbox" name="q3"> <span>No tattoo, piercing or surgery in the last 6 months</span></label>
+              <label class="checkbox"><input type="checkbox" name="q4"> <span>I am not taking antibiotics right now</span></label>
+              <small class="field-error" data-error-for="q1"></small>
+
+              <label for="notes">Notes for the doctor (optional)</label>
+              <textarea id="notes" name="notes" maxlength="300" placeholder="Medicines, allergies, first-time donor…"></textarea>
+
+              <button class="btn btn-red btn-lg" type="submit">Confirm booking</button>
+            </form>
+
+            <div class="card">
+              <h2>Centre details</h2>
+              <div id="venueInfo" class="muted">Choose a centre to see its address.</div>
+              <h3 style="margin-top:28px">What happens on the day</h3>
+              <ol class="muted small">
+                <li>Check in at the desk with your ID.</li>
+                <li>A quick check of weight, blood pressure and haemoglobin.</li>
+                <li>Donation takes about 10 minutes.</li>
+                <li>Rest for 10 minutes and enjoy a snack and juice.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== HISTORY ===== -->
+        <section data-panel="history" class="panel hidden">
+          <div class="card">
+            <div class="card-head"><h2>My donations</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Time</th><th>Centre</th><th>Status</th><th></th></tr></thead>
+                <tbody id="historyRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== REQUESTS ===== -->
+        <section data-panel="requests" class="panel hidden">
+          <p class="muted">Open requests from hospitals that your blood group (<strong id="myGroup"></strong>) can help.</p>
+          <div class="grid grid-3" id="requestList"></div>
+        </section>
+
+        <!-- ===== PROFILE ===== -->
+        <section data-panel="profile" class="panel hidden">
+          <div class="grid grid-2" style="align-items:start">
+            <form class="card form" id="profileForm" novalidate>
+              <div class="profile-box"><span class="avatar" id="avatar"></span><div><h2 style="margin:0" id="profileName"></h2><span class="muted small" id="profileEmail"></span></div></div>
+
+              <label for="pName">Full name</label>
+              <input id="pName" name="name">
+              <small class="field-error" data-error-for="name"></small>
+
+              <div class="form-row">
+                <div><label for="pGroup">Blood group</label><select id="pGroup" name="bloodGroup"></select><small class="field-error" data-error-for="bloodGroup"></small></div>
+                <div><label for="pGender">Gender</label><select id="pGender" name="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+              </div>
+              <div class="form-row">
+                <div><label for="pAge">Age</label><input id="pAge" name="age" type="number"><small class="field-error" data-error-for="age"></small></div>
+                <div><label for="pWeight">Weight (kg)</label><input id="pWeight" name="weight" type="number"><small class="field-error" data-error-for="weight"></small></div>
+              </div>
+              <div class="form-row">
+                <div><label for="pPhone">Mobile</label><input id="pPhone" name="phone" maxlength="10"><small class="field-error" data-error-for="phone"></small></div>
+                <div><label for="pCity">City</label><input id="pCity" name="city"><small class="field-error" data-error-for="city"></small></div>
+              </div>
+              <button class="btn btn-red" type="submit">Save profile</button>
+            </form>
+
+            <form class="card form" id="passwordForm" novalidate>
+              <h2>Change password</h2>
+              <label for="oldPassword">Current password</label>
+              <input id="oldPassword" name="oldPassword" type="password" autocomplete="current-password">
+              <small class="field-error" data-error-for="oldPassword"></small>
+              <label for="newPassword">New password</label>
+              <input id="newPassword" name="newPassword" type="password" autocomplete="new-password">
+              <small class="field-error" data-error-for="newPassword"></small>
+              <label for="confirmPassword">Confirm new password</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password">
+              <small class="field-error" data-error-for="confirmPassword"></small>
+              <button class="btn btn-outline" type="submit">Change password</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/donor.js"></script>
+</body>
+</html>

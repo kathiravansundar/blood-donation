@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – LifeLine</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('lifeline-theme') || 'dark';</script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="images/logo.svg" class="brand-logo" alt=""><span>Life<span>Line</span></span></a>
+      <div class="nav-right">
+        <button class="round-btn" type="button" data-theme-toggle aria-label="Switch dark / light theme"></button>
+        <a class="nav-plain" href="index.html">Home</a>
+        <a class="btn btn-white" href="register.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-glow" aria-hidden="true"></div>
+
+    <div class="card auth-card">
+      <p class="kicker">Welcome back</p>
+      <h1>Log in</h1>
+      <p class="muted">Choose who you are, then enter your email and password.</p>
+
+      <!-- Step 1: pick the account type -->
+      <div class="role-picker" id="rolePicker">
+        <button type="button" data-role="donor"><i data-icon="heart"></i><strong>Donor</strong><span>Give blood</span></button>
+        <button type="button" data-role="org"><i data-icon="hospital"></i><strong>Organization</strong><span>Hospital / bank</span></button>
+        <button type="button" data-role="admin"><i data-icon="shield"></i><strong>Admin</strong><span>Run the site</span></button>
+      </div>
+
+      <!-- Step 2: email + password -->
+      <form class="form" id="loginForm" novalidate>
+        <div class="alert" id="loginMessage"></div>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+        <small class="field-error" data-error-for="email"></small>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password">
+        <small class="field-error" data-error-for="password"></small>
+
+        <button class="btn btn-red btn-lg" type="submit" id="loginBtn">Log in as Donor</button>
+      </form>
+
+      <p class="center small mt" id="signupHint">New here? <a class="link" href="register.html">Create an account</a></p>
+
+      <!-- Demo accounts (remove before the real launch) -->
+      <div class="demo-box">
+        <strong>Demo accounts</strong> (click to fill)
+        <button type="button" data-demo="donor" data-email="donor@lifeline.com" data-pass="donor123">Donor: donor@lifeline.com / donor123</button>
+        <button type="button" data-demo="org" data-email="hospital@lifeline.com" data-pass="org123">Hospital: hospital@lifeline.com / org123</button>
+        <button type="button" data-demo="admin" data-email="admin@lifeline.com" data-pass="admin123">Admin: admin@lifeline.com / admin123</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

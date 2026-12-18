@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up – LifeLine</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('lifeline-theme') || 'dark';</script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="images/logo.svg" class="brand-logo" alt=""><span>Life<span>Line</span></span></a>
+      <div class="nav-right">
+        <button class="round-btn" type="button" data-theme-toggle aria-label="Switch dark / light theme"></button>
+        <a class="nav-plain" href="index.html">Home</a>
+        <a class="btn btn-white" href="login.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-glow" aria-hidden="true"></div>
+
+    <div class="card auth-card wide">
+      <p class="kicker">Join LifeLine</p>
+      <h1>Create an account</h1>
+      <p class="muted">Admin accounts are not created here. They are added by the site owner.</p>
+
+      <div class="role-picker two" id="rolePicker">
+        <button type="button" data-role="donor"><i data-icon="heart"></i><strong>I am a donor</strong><span>I want to give blood</span></button>
+        <button type="button" data-role="org"><i data-icon="hospital"></i><strong>I am an organization</strong><span>Hospital, blood bank, NGO</span></button>
+      </div>
+
+      <form class="form" id="registerForm" novalidate>
+        <div class="alert" id="registerMessage"></div>
+
+        <!-- ===== Donor fields ===== -->
+        <div data-for="donor" class="form">
+          <label for="name">Full name</label>
+          <input id="name" name="name" placeholder="e.g. Arun Kumar" autocomplete="name">
+          <small class="field-error" data-error-for="name"></small>
+
+          <div class="form-row">
+            <div>
+              <label for="bloodGroup">Blood group</label>
+              <select id="bloodGroup" name="bloodGroup"></select>
+              <small class="field-error" data-error-for="bloodGroup"></small>
+            </div>
+            <div>
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="">Choose…</option><option>Male</option><option>Female</option><option>Other</option>
+              </select>
+              <small class="field-error" data-error-for="gender"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="age">Age</label>
+              <input id="age" name="age" type="number" min="18" max="65" placeholder="18 – 65">
+              <small class="field-error" data-error-for="age"></small>
+            </div>
+            <div>
+              <label for="weight">Weight (kg)</label>
+              <input id="weight" name="weight" type="number" min="45" max="250" placeholder="at least 45">
+              <small class="field-error" data-error-for="weight"></small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Organization fields ===== -->
+        <div data-for="org" class="form hidden">
+          <label for="orgName">Organization name</label>
+          <input id="orgName" name="orgName" placeholder="e.g. City General Hospital">
+          <small class="field-error" data-error-for="orgName"></small>
+
+          <div class="form-row">
+            <div>
+              <label for="orgType">Type</label>
+              <select id="orgType" name="orgType">
+                <option value="">Choose…</option><option>Hospital</option><option>Blood bank</option><option>Clinic</option><option>NGO</option>
+              </select>
+              <small class="field-error" data-error-for="orgType"></small>
+            </div>
+            <div>
+              <label for="license">Licence / registration number</label>
+              <input id="license" name="license" placeholder="e.g. TN-HOS-1234">
+              <small class="field-error" data-error-for="license"></small>
+            </div>
+          </div>
+
+          <label for="address">Address</label>
+          <input id="address" name="address" placeholder="Street, area">
+          <small class="field-error" data-error-for="address"></small>
+        </div>
+
+        <!-- ===== Common fields ===== -->
+        <div class="form-row">
+          <div>
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" maxlength="10" placeholder="10 digits" autocomplete="tel">
+            <small class="field-error" data-error-for="phone"></small>
+          </div>
+          <div>
+            <label for="city">City</label>
+            <input id="city" name="city" placeholder="e.g. Chennai">
+            <small class="field-error" data-error-for="city"></small>
+          </div>
+        </div>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+        <small class="field-error" data-error-for="email"></small>
+
+        <div class="form-row">
+          <div>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="at least 6 characters" autocomplete="new-password">
+            <small class="field-error" data-error-for="password"></small>
+          </div>
+          <div>
+            <label for="confirm">Confirm password</label>
+            <input id="confirm" name="confirm" type="password" placeholder="type it again" autocomplete="new-password">
+            <small class="field-error" data-error-for="confirm"></small>
+          </div>
+        </div>
+
+        <label class="checkbox"><input type="checkbox" name="agree"> <span>I confirm these details are true and I agree to be contacted for blood requests.</span></label>
+        <small class="field-error" data-error-for="agree"></small>
+
+        <button class="btn btn-red btn-lg" type="submit" id="registerBtn">Create donor account</button>
+      </form>
+
+      <p class="center small mt">Already have an account? <a class="link" href="login.html">Log in</a></p>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

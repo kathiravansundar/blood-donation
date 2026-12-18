@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organization dashboard – LifeLine</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('lifeline-theme') || 'dark';</script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="brand"><img src="images/logo.svg" class="brand-logo" alt=""><span>Life<span>Line</span></span></a>
+        <span class="tag tag-ember">Organization</span>
+      </div>
+      <div class="nav-right">
+        <button class="round-btn" type="button" data-theme-toggle aria-label="Switch dark / light theme"></button>
+        <span class="nav-plain hide-sm" id="navUser"></span>
+        <button class="btn btn-outline" type="button" data-logout><i data-icon="logout"></i> Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <div>
+          <h1 id="orgTitle">Organization</h1>
+          <p id="subline"></p>
+        </div>
+        <button class="btn btn-white" type="button" data-go="post"><i data-icon="plus"></i> Post blood request</button>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="grid grid-4">
+          <div class="card stat"><span>Open requests</span><strong id="sOpen">0</strong><small>Waiting for donors</small></div>
+          <div class="card stat"><span>Donors who offered</span><strong id="sResp">0</strong><small>On open requests</small></div>
+          <div class="card stat"><span>Upcoming appointments</span><strong id="sAppt">0</strong><small>At your centre</small></div>
+          <div class="card stat"><span>Donations collected</span><strong id="sDone">0</strong><small>Marked completed</small></div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" data-tab="requests"><i data-icon="bell"></i> My requests</button>
+          <button type="button" data-tab="post"><i data-icon="plus"></i> Post request</button>
+          <button type="button" data-tab="appointments"><i data-icon="calendar"></i> Appointments <span class="count" id="apptCount">0</span></button>
+          <button type="button" data-tab="donors"><i data-icon="search"></i> Find donors</button>
+          <button type="button" data-tab="profile"><i data-icon="settings"></i> Profile</button>
+        </div>
+
+        <!-- ===== MY REQUESTS ===== -->
+        <section data-panel="requests" class="panel">
+          <div class="card">
+            <div class="card-head"><h2>My blood requests</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Group</th><th>Units</th><th>Urgency</th><th>Needed by</th><th>Patient / note</th><th>Donors who offered</th><th>Status</th><th></th></tr></thead>
+                <tbody id="requestRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== POST REQUEST ===== -->
+        <section data-panel="post" class="panel hidden">
+          <div class="grid grid-2" style="align-items:start">
+            <form class="card form" id="requestForm" novalidate>
+              <h2>Post a blood request</h2>
+              <div class="form-row">
+                <div>
+                  <label for="bloodGroup">Blood group needed</label>
+                  <select id="bloodGroup" name="bloodGroup"></select>
+                  <small class="field-error" data-error-for="bloodGroup"></small>
+                </div>
+                <div>
+                  <label for="units">Units</label>
+                  <input id="units" name="units" type="number" min="1" max="20" value="1">
+                  <small class="field-error" data-error-for="units"></small>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label for="urgency">Urgency</label>
+                  <select id="urgency" name="urgency"><option>Normal</option><option>Urgent</option><option>Critical</option></select>
+                </div>
+                <div>
+                  <label for="neededBy">Needed by</label>
+                  <input id="neededBy" name="neededBy" type="date">
+                  <small class="field-error" data-error-for="neededBy"></small>
+                </div>
+              </div>
+              <label for="patient">Patient / note (optional, no full names)</label>
+              <input id="patient" name="patient" maxlength="100" placeholder="e.g. Surgery – Ward 4">
+              <button class="btn btn-ember btn-lg" type="submit">Post request</button>
+            </form>
+            <div class="card">
+              <h2>Who will see it?</h2>
+              <p class="muted">Every active donor whose blood can be given to this group will see your request on their dashboard.</p>
+              <div class="compat-result">
+                <h3>Donors who can give to <span id="previewGroup">–</span></h3>
+                <div class="compat-list" id="previewList"><span class="muted small">Choose a blood group.</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== APPOINTMENTS ===== -->
+        <section data-panel="appointments" class="panel hidden">
+          <div class="card">
+            <div class="card-head"><h2>Donation appointments at your centre</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Time</th><th>Donor</th><th>Group</th><th>Phone</th><th>Notes</th><th>Status</th><th></th></tr></thead>
+                <tbody id="apptRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== FIND DONORS ===== -->
+        <section data-panel="donors" class="panel hidden">
+          <form class="card row gap wrap" id="searchForm" style="margin-bottom:20px">
+            <div style="flex:1;min-width:180px"><select name="bloodGroup" id="searchGroup"></select></div>
+            <div style="flex:2;min-width:200px"><input name="city" placeholder="City (optional)"></div>
+            <button class="btn btn-ember" type="submit"><i data-icon="search"></i> Search</button>
+          </form>
+          <div class="card">
+            <p class="muted small" id="searchNote"></p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Donor</th><th>Group</th><th>City</th><th>Age</th><th>Phone</th></tr></thead>
+                <tbody id="donorRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== PROFILE ===== -->
+        <section data-panel="profile" class="panel hidden">
+          <div class="grid grid-2" style="align-items:start">
+            <form class="card form" id="profileForm" novalidate>
+              <div class="profile-box"><span class="avatar" id="avatar"></span><div><h2 style="margin:0" id="profileName"></h2><span class="muted small" id="profileEmail"></span></div></div>
+              <label for="pName">Organization name</label>
+              <input id="pName" name="name">
+              <small class="field-error" data-error-for="name"></small>
+              <div class="form-row">
+                <div><label for="pType">Type</label><select id="pType" name="orgType"><option>Hospital</option><option>Blood bank</option><option>Clinic</option><option>NGO</option></select></div>
+                <div><label for="pLicense">Licence number</label><input id="pLicense" name="license"><small class="field-error" data-error-for="license"></small></div>
+              </div>
+              <label for="pAddress">Address</label>
+              <input id="pAddress" name="address">
+              <small class="field-error" data-error-for="address"></small>
+              <div class="form-row">
+                <div><label for="pPhone">Phone</label><input id="pPhone" name="phone" maxlength="10"><small class="field-error" data-error-for="phone"></small></div>
+                <div><label for="pCity">City</label><input id="pCity" name="city"><small class="field-error" data-error-for="city"></small></div>
+              </div>
+              <button class="btn btn-ember" type="submit">Save profile</button>
+            </form>
+
+            <form class="card form" id="passwordForm" novalidate>
+              <h2>Change password</h2>
+              <label for="oldPassword">Current password</label>
+              <input id="oldPassword" name="oldPassword" type="password" autocomplete="current-password">
+              <small class="field-error" data-error-for="oldPassword"></small>
+              <label for="newPassword">New password</label>
+              <input id="newPassword" name="newPassword" type="password" autocomplete="new-password">
+              <small class="field-error" data-error-for="newPassword"></small>
+              <label for="confirmPassword">Confirm new password</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password">
+              <small class="field-error" data-error-for="confirmPassword"></small>
+              <button class="btn btn-outline" type="submit">Change password</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/organization.js"></script>
+</body>
+</html>

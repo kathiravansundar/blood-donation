@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLine – Blood Donation Portal</title>
+  <meta name="description" content="Register as a blood donor, find urgent blood requests and book a donation at a hospital near you.">
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Apply the saved theme before the page draws, so it does not flash -->
+  <script>document.documentElement.dataset.theme = localStorage.getItem('lifeline-theme') || 'dark';</script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="brand"><img src="images/logo.svg" class="brand-logo" alt=""><span>Life<span>Line</span></span></a>
+        <nav class="nav-links">
+          <a href="#how">How it works</a>
+          <a href="#compatibility">Blood groups</a>
+          <a href="#eligibility">Can I donate?</a>
+          <a href="#requests">Live requests</a>
+          <span id="mobileAuth" class="mobile-auth"></span>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <button class="round-btn" type="button" data-theme-toggle aria-label="Switch dark / light theme"></button>
+        <span id="navAuth" class="row"></span>
+        <button class="round-btn menu-toggle" type="button" aria-label="Open menu"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 1. HERO: black background + glowing 3D helix (js/helix.js) ============ -->
+    <section class="hero dark-zone">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <canvas class="helix-canvas" id="helix" aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="hero-copy">
+          <a class="pill-badge" href="#requests"><b><span class="live-dot"></span>Live</b> <span id="heroBadge">Hospitals need blood right now</span> <i data-icon="arrow"></i></a>
+          <h1 class="hero-title">Learn what your blood can do for someone else.</h1>
+          <p class="hero-sub">One donation can save up to three lives. Register in a minute, book a slot near you, and answer urgent hospital requests.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-white btn-lg" href="register.html">Begin here</a>
+            <a class="btn btn-outline btn-lg" href="register.html?role=org">I'm a hospital <i data-icon="arrow"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">Scroll <span></span></div>
+    </section>
+
+    <!-- ============ 2. MOVING STRIP ============ -->
+    <section class="logo-strip" aria-label="Blood groups">
+      <div class="logo-window">
+        <div class="logo-track">
+          <span>A+</span><span>Every 2 seconds someone needs blood</span><span>O-</span><span>1 donation = 3 lives</span><span>B+</span><span>Safe · Sterile · 10 minutes</span><span>AB+</span><span>Donate every 90 days</span>
+          <span>A+</span><span>Every 2 seconds someone needs blood</span><span>O-</span><span>1 donation = 3 lives</span><span>B+</span><span>Safe · Sterile · 10 minutes</span><span>AB+</span><span>Donate every 90 days</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2b. STATEMENT: words light up as you scroll ============ -->
+    <section class="section">
+      <div class="container">
+        <p class="kicker reveal">Why it matters</p>
+        <p class="statement" data-scroll-words>Every two seconds, someone in India needs blood. A single donation takes ten minutes, and it can give <span class="hot">three people</span> a second chance at life.</p>
+      </div>
+    </section>
+
+    <!-- ============ 3. WHY LIFELINE ============ -->
+    <section class="section">
+      <div class="container">
+        <p class="kicker reveal">Why LifeLine</p>
+        <h2 class="display two-tone reveal" data-delay="80"><span>One small act of kindness,</span> three lives saved.</h2>
+        <p class="lead reveal" data-delay="160">A single unit of blood can be split into red cells, plasma and platelets, and each part can help a different patient.</p>
+        <div class="pillars">
+          <div class="pillar reveal"><span class="pillar-icon"><i data-icon="drop"></i></span><h3>Find requests fast</h3><p>See urgent requests that match your blood group the moment a hospital posts them.</p></div>
+          <div class="pillar reveal" data-delay="90"><span class="pillar-icon ember"><i data-icon="calendar"></i></span><h3>Book a slot</h3><p>Pick a centre, a date and a time between 08:00 and 18:00. No waiting in long queues.</p></div>
+          <div class="pillar reveal" data-delay="180"><span class="pillar-icon"><i data-icon="shield"></i></span><h3>Safe and checked</h3><p>Every hospital is approved by our admin before it can post requests or receive donors.</p></div>
+          <div class="pillar reveal" data-delay="270"><span class="pillar-icon ember"><i data-icon="activity"></i></span><h3>Track your impact</h3><p>Keep a history of every donation and know exactly when you can donate again.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. THREE ROLES ============ -->
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="center-head">
+          <p class="kicker reveal">Three kinds of accounts</p>
+          <h2 class="display reveal" data-delay="80">Built for donors, hospitals and admins.</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card role-card tilt reveal">
+            <span class="feature-icon"><i data-icon="heart"></i></span>
+            <h3>Blood donor</h3>
+            <p class="muted">For anyone aged 18–65 who weighs at least 45 kg.</p>
+            <ul>
+              <li>Book and cancel donation appointments</li>
+              <li>Answer urgent requests for your blood group</li>
+              <li>See your full donation history</li>
+            </ul>
+            <a class="btn btn-red" href="register.html">Register as donor <i data-icon="arrow"></i></a>
+          </div>
+          <div class="card role-card tilt reveal" data-delay="100">
+            <span class="feature-icon ember"><i data-icon="hospital"></i></span>
+            <h3>Hospital / organization</h3>
+            <p class="muted">Hospitals, blood banks, clinics and NGOs.</p>
+            <ul>
+              <li>Post blood requests with urgency</li>
+              <li>Search donors by blood group and city</li>
+              <li>Manage appointments at your centre</li>
+            </ul>
+            <a class="btn btn-ember" href="register.html?role=org">Register organization <i data-icon="arrow"></i></a>
+          </div>
+          <div class="card role-card tilt reveal" data-delay="200">
+            <span class="feature-icon"><i data-icon="shield"></i></span>
+            <h3>Admin</h3>
+            <p class="muted">The people who run LifeLine.</p>
+            <ul>
+              <li>Approve new hospitals and organizations</li>
+              <li>Block or remove accounts</li>
+              <li>See every donation, request and statistic</li>
+            </ul>
+            <a class="btn btn-outline" href="login.html?role=admin">Admin login <i data-icon="arrow"></i></a>
+          </div>
+        </div>
+
+        <div class="steps mt" style="margin-top:56px">
+          <div class="card step tilt reveal"><h3>Register</h3><p>Create a free donor account with your blood group.</p></div>
+          <div class="card step tilt reveal" data-delay="90"><h3>Check eligibility</h3><p>Answer a few quick health questions.</p></div>
+          <div class="card step tilt reveal" data-delay="180"><h3>Book a slot</h3><p>Pick a nearby centre, date and time.</p></div>
+          <div class="card step tilt reveal" data-delay="270"><h3>Donate</h3><p>It takes about 10 minutes and saves up to 3 lives.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. BLOOD GROUP COMPATIBILITY ============ -->
+    <section class="section" id="compatibility">
+      <div class="container compat">
+        <div>
+          <p class="kicker reveal">Blood group checker</p>
+          <h2 class="display two-tone reveal" data-delay="80"><span>Who can you</span> give blood to?</h2>
+          <p class="lead reveal" data-delay="160">Tap your blood group to see who you can donate to and who can donate to you. O- can give to everyone, and AB+ can receive from everyone.</p>
+        </div>
+        <div class="card reveal" data-delay="120">
+          <div class="group-picker" id="groupPicker"></div>
+          <div class="compat-result mt" style="margin-top:26px">
+            <h3>You can give to</h3>
+            <div class="compat-list" id="giveTo"></div>
+            <h3>You can receive from</h3>
+            <div class="compat-list" id="receiveFrom"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. ELIGIBILITY CHECKER ============ -->
+    <section class="section section-alt" id="eligibility">
+      <div class="container grid grid-2" style="gap:48px;align-items:center">
+        <div>
+          <p class="kicker reveal">Can I donate?</p>
+          <h2 class="display two-tone reveal" data-delay="80"><span>Check in</span> 30 seconds.</h2>
+          <p class="lead reveal" data-delay="160">These are the basic rules. The doctor at the centre will do a short check-up before you donate.</p>
+          <ul class="muted reveal" data-delay="220">
+            <li>Age between 18 and 65 years</li>
+            <li>Weight at least 45 kg</li>
+            <li>At least 90 days since your last donation</li>
+            <li>Feeling healthy today, with no fever or cold</li>
+            <li>No tattoo or piercing in the last 6 months</li>
+          </ul>
+        </div>
+        <form class="card form reveal" id="eligibilityForm" data-delay="120" novalidate>
+          <h2>Eligibility check</h2>
+          <div class="form-row">
+            <div><label for="eAge">Age (years)</label><input id="eAge" name="age" type="number" min="1" max="100" placeholder="e.g. 24"></div>
+            <div><label for="eWeight">Weight (kg)</label><input id="eWeight" name="weight" type="number" min="1" max="300" placeholder="e.g. 60"></div>
+          </div>
+          <label for="eLast">Last donation date (leave empty if never)</label>
+          <input id="eLast" name="last" type="date">
+          <label class="checkbox"><input type="checkbox" name="healthy"> I feel healthy today (no fever, cold or infection)</label>
+          <label class="checkbox"><input type="checkbox" name="noTattoo"> No tattoo or piercing in the last 6 months</label>
+          <button class="btn btn-red" type="submit">Check now</button>
+          <div id="eligibilityResult"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ 7. LIVE REQUESTS ============ -->
+    <section class="section" id="requests">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker reveal">Live requests</p>
+            <h2 class="display two-tone reveal" data-delay="80" style="margin:0"><span>Hospitals that</span> need blood now.</h2>
+          </div>
+          <a class="btn btn-outline reveal" href="login.html">Log in to help <i data-icon="arrow"></i></a>
+        </div>
+        <div class="grid grid-4" id="requestCards"></div>
+      </div>
+    </section>
+
+    <!-- ============ 8. NUMBERS ============ -->
+    <section class="section-sm">
+      <div class="container stats-band">
+        <div class="big-stat reveal"><strong data-count="0" id="statDonors">0</strong><span>Registered donors</span></div>
+        <div class="big-stat reveal" data-delay="80"><strong data-count="0" id="statOrgs">0</strong><span>Partner hospitals</span></div>
+        <div class="big-stat reveal" data-delay="160"><strong data-count="0" id="statDonations">0</strong><span>Donations completed</span></div>
+        <div class="big-stat reveal" data-delay="240"><strong data-count="3" data-suffix="x">0</strong><span>Lives saved per donation</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 9. CALL TO ACTION ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <p class="kicker">Be someone's hero</p>
+          <h2 class="display">Your blood can be someone's second chance.</h2>
+          <p class="lead">It is free, it is safe, and it takes less time than a cup of tea.</p>
+          <div class="hero-buttons" style="justify-content:center">
+            <a class="btn btn-white btn-lg" href="register.html">Register now</a>
+            <a class="btn btn-outline btn-lg" href="#eligibility">Check eligibility</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand"><img src="images/logo.svg" class="brand-logo" alt=""><span>Life<span>Line</span></span></a>
+        <p>A blood donation portal that connects donors, hospitals and blood banks.</p>
+      </div>
+      <div>
+        <h4>Donors</h4>
+        <a href="register.html">Become a donor</a>
+        <a href="#eligibility">Can I donate?</a>
+        <a href="#compatibility">Blood groups</a>
+      </div>
+      <div>
+        <h4>Hospitals</h4>
+        <a href="register.html?role=org">Register organization</a>
+        <a href="login.html?role=org">Organization login</a>
+        <a href="#requests">Live requests</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="login.html?role=admin">Admin login</a>
+        <a href="tel:104">Blood helpline: 104</a>
+        <a href="mailto:help@lifeline.com">help@lifeline.com</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> LifeLine · College Project · Made with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/helix.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

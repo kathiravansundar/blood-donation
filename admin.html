@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin panel – LifeLine</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('lifeline-theme') || 'dark';</script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="brand"><img src="images/logo.svg" class="brand-logo" alt=""><span>Life<span>Line</span></span></a>
+        <span class="tag">Admin</span>
+      </div>
+      <div class="nav-right">
+        <button class="round-btn" type="button" data-theme-toggle aria-label="Switch dark / light theme"></button>
+        <span class="nav-plain hide-sm" id="navUser"></span>
+        <button class="btn btn-outline" type="button" data-logout><i data-icon="logout"></i> Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <div>
+          <h1>Admin panel</h1>
+          <p>Approve organizations, manage accounts and watch every donation and request.</p>
+        </div>
+        <button class="btn btn-outline" type="button" id="resetBtn">Reset demo data</button>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="grid grid-4">
+          <div class="card stat"><span>Donors</span><strong id="sDonors">0</strong><small>All registered donors</small></div>
+          <div class="card stat"><span>Active organizations</span><strong id="sOrgs">0</strong><small><span id="sPending">0</span> waiting for approval</small></div>
+          <div class="card stat"><span>Donations</span><strong id="sDonations">0</strong><small><span id="sCompleted">0</span> completed</small></div>
+          <div class="card stat"><span>Open requests</span><strong id="sOpen">0</strong><small>Across all hospitals</small></div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" data-tab="overview"><i data-icon="grid"></i> Overview</button>
+          <button type="button" data-tab="approvals"><i data-icon="shield"></i> Approvals <span class="count" id="pendingCount">0</span></button>
+          <button type="button" data-tab="users"><i data-icon="users"></i> Users</button>
+          <button type="button" data-tab="donations"><i data-icon="calendar"></i> Donations</button>
+          <button type="button" data-tab="requests"><i data-icon="bell"></i> Requests</button>
+        </div>
+
+        <!-- ===== OVERVIEW ===== -->
+        <section data-panel="overview" class="panel grid grid-2" style="align-items:start">
+          <div class="card">
+            <h2>Donors by blood group</h2>
+            <div class="bars" id="bars"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Latest open requests</h2><button class="btn btn-sm btn-ghost" type="button" data-go="requests">See all</button></div>
+            <div id="latestRequests"></div>
+          </div>
+        </section>
+
+        <!-- ===== APPROVALS ===== -->
+        <section data-panel="approvals" class="panel hidden">
+          <p class="muted">New organizations cannot log in until you approve them. Check the licence number before approving.</p>
+          <div class="grid grid-3" id="pendingList"></div>
+        </section>
+
+        <!-- ===== USERS ===== -->
+        <section data-panel="users" class="panel hidden">
+          <div class="card row gap wrap" style="margin-bottom:20px">
+            <div style="flex:2;min-width:200px"><input id="userSearch" placeholder="Search name, email or city"></div>
+            <div style="flex:1;min-width:160px">
+              <select id="userRole"><option value="">All accounts</option><option value="donor">Donors</option><option value="org">Organizations</option></select>
+            </div>
+            <div style="flex:1;min-width:160px">
+              <select id="userStatus"><option value="">Any status</option><option value="active">Active</option><option value="pending">Pending</option><option value="blocked">Blocked</option><option value="rejected">Rejected</option></select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Name</th><th>Type</th><th>Email</th><th>Phone</th><th>City</th><th>Group / kind</th><th>Joined</th><th>Status</th><th></th></tr></thead>
+                <tbody id="userRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== DONATIONS ===== -->
+        <section data-panel="donations" class="panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>All donations</h2>
+              <select id="donationFilter" style="width:auto"><option value="">All statuses</option><option>Booked</option><option>Completed</option><option>Cancelled</option></select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Time</th><th>Donor</th><th>Group</th><th>Centre</th><th>Status</th><th></th></tr></thead>
+                <tbody id="donationRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== REQUESTS ===== -->
+        <section data-panel="requests" class="panel hidden">
+          <div class="card">
+            <div class="card-head"><h2>All blood requests</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Group</th><th>Units</th><th>Organization</th><th>City</th><th>Urgency</th><th>Needed by</th><th>Offers</th><th>Status</th><th></th></tr></thead>
+                <tbody id="requestRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
